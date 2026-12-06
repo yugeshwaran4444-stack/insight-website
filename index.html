@@ -1,329 +1,846 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b12">
-  <meta name="description" content="Insight is a private messaging platform designed to bring people closer through meaningful conversations.">
-  <title>Insight — Conversations That Matter</title>
-
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #090b12;
-      --panel: #111522;
-      --text: #f5f6fb;
-      --muted: #a1a8ba;
-      --accent: #8b7cff;
-      --accent2: #55d6c2;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Inter, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(9,11,18,.92);
-      border-bottom: 1px solid #ffffff12;
-      backdrop-filter: blur(15px);
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-size: 23px;
-      font-weight: 750;
-      letter-spacing: -.7px;
-    }
-
-    .logo {
-      width: 39px;
-      height: 39px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #090b12;
-      font-size: 23px;
-      font-weight: 900;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav-links a:hover { color: white; }
-
-    .hero {
-      padding: 115px 0 105px;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 20%, #7665ff30, transparent 55%);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 7px 15px;
-      border: 1px solid #8b7cff55;
-      border-radius: 30px;
-      color: #bcb4ff;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-    }
-
-    h1 {
-      font-size: clamp(43px, 8vw, 78px);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      max-width: 850px;
-      margin: auto;
-    }
-
-    .gradient {
-      background: linear-gradient(100deg, #a89cff, #58dfcc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 590px;
-      margin: 25px auto 34px;
-      font-size: 17px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 13px 25px;
-      border-radius: 12px;
-      background: linear-gradient(110deg, var(--accent), #5aafdf);
-      color: white;
-      font-weight: 650;
-      font-size: 14px;
-    }
-
-    .section { padding: 85px 0; }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(29px, 5vw, 43px);
-      letter-spacing: -1px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .feature {
-      background: var(--panel);
-      border: 1px solid #ffffff12;
-      padding: 30px;
-      border-radius: 19px;
-    }
-
-    .feature-icon {
-      font-size: 28px;
-      margin-bottom: 18px;
-    }
-
-    .feature h3 {
-      font-size: 19px;
-      margin-bottom: 9px;
-    }
-
-    .feature p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .about {
-      background: linear-gradient(120deg, #111522, #101725);
-      border: 1px solid #ffffff12;
-      border-radius: 24px;
-      padding: 55px;
-      text-align: center;
-    }
-
-    .about p {
-      color: var(--muted);
-      max-width: 690px;
-      margin: 16px auto 0;
-    }
-
-    footer {
-      border-top: 1px solid #ffffff12;
-      padding: 30px 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    @media(max-width: 700px) {
-      .nav-links { gap: 14px; font-size: 12px; }
-      .features { grid-template-columns: 1fr; }
-      .hero { padding: 85px 0; }
-      .about { padding: 32px 22px; }
-      h1 { letter-spacing: -1.8px; }
-    }
-
-    @media(max-width: 390px) {
-      .nav-links { gap: 9px; }
-      .brand { font-size: 19px; }
-    }
-  </style>
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="Insight is a personal messaging experience designed to bring people closer through simple communication, expressive conversations and a more personal way to connect.">
+  <meta property="og:title" content="Insight — Conversations. Made personal.">
+  <meta property="og:description" content="Insight is a personal messaging experience designed to bring people closer through simple communication, expressive conversations and a more personal way to connect.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yugeshwaran4444-stack.github.io/insight-website/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Insight — Conversations. Made personal.">
+  <meta name="twitter:description" content="Insight is a personal messaging experience designed for simple, expressive and personal everyday conversations.">
+  <title>Insight — Conversations. Made personal.</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/h_logo.png">
+  <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header>
-  <div class="container">
-    <nav>
-      <a class="brand" href="#">
-        <span class="logo">i</span>
-        <span>Insight</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-  <section class="hero">
+  <header class="site-header">
     <div class="container">
-      <span class="eyebrow">Introducing Insight</span>
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand-link" href="#home" aria-label="Insight Home">
+          <img src="./assets/logo.png" alt="Insight Logo" width="32" height="32">
+          <span class="brand-wordmark">Insight</span>
+        </a>
 
-      <h1>
-        Conversations that
-        <span class="gradient">matter.</span>
-      </h1>
+        <ul class="nav-links">
+          <li><a class="is-active" href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
 
-      <p>
-        A messaging experience designed around meaningful
-        conversations, personal expression and connection.
-        Welcome to Insight.
-      </p>
+        <a class="nav-cta" href="#experience">Explore Preview</a>
 
-      <a class="button" href="#features">Discover Insight</a>
+        <button
+          id="mobile-menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </nav>
     </div>
-  </section>
 
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-heading">
-        <h2>More than messaging.</h2>
-        <p>A thoughtful experience for everyday conversations.</p>
-      </div>
-
-      <div class="features">
-
-        <article class="feature">
-          <div class="feature-icon">💬</div>
-          <h3>Real-time Conversations</h3>
-          <p>Connect through messaging designed to make conversations feel natural.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">🎨</div>
-          <h3>Personal Expression</h3>
-          <p>Explore visual themes and personalize your messaging experience.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">✨</div>
-          <h3>Designed for Simplicity</h3>
-          <p>A clean, approachable interface focused on the conversations that matter.</p>
-        </article>
-
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a class="is-active" href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="section" id="about">
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="section-kicker section-kicker-blue">Personal Messaging</span>
+          <h1>Conversations.<br><span class="hero-highlight">Made personal.</span></h1>
+          <p class="hero-lead">
+            Insight is a personal messaging experience designed to bring people closer through simple communication, expressive conversations and a more personal way to connect.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="#about">Explore Insight</a>
+            <a class="btn btn-secondary" href="#features">Discover Features</a>
+          </div>
+          <p class="hero-note">
+            Built for everyday one-to-one and group conversations, tailored to how you prefer to talk.
+          </p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-ambient-glow" aria-hidden="true"></div>
+          <aside class="preview-shell hero-preview-3d" aria-label="Illustrative Insight messaging preview">
+          <div class="preview-topbar">
+            <div class="preview-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="preview-badge">Illustrative interface preview</span>
+          </div>
+
+          <div class="preview-chat-header">
+            <div class="preview-peer">
+              <div class="avatar-dot" aria-hidden="true">IN</div>
+              <div class="peer-meta">
+                <strong>Personal Conversation</strong>
+                <span>ID · VC-•••••• · Online</span>
+              </div>
+            </div>
+            <span class="mode-pill">Normal View</span>
+          </div>
+
+          <div class="preview-messages">
+            <div class="bubble-row incoming">
+              <div class="bubble">
+                Did you see the updated weekend schedule we pinned earlier?
+              </div>
+              <span class="bubble-meta">09:41 AM</span>
+            </div>
+
+            <div class="bubble-row outgoing">
+              <div class="bubble">
+                <div class="bubble-reply">Replying to: weekend schedule</div>
+                Yes — I also set a reminder and scheduled our check-in note for tomorrow morning.
+              </div>
+              <div class="bubble-meta">
+                <span class="reaction-chip">👍 1</span>
+                <span>09:42 AM · Read</span>
+              </div>
+            </div>
+
+            <div class="bubble-row incoming">
+              <div class="bubble">
+                Perfect. Voice note, photo and sticker ready whenever you are.
+              </div>
+              <span class="bubble-meta">Typing indicator · Active</span>
+            </div>
+          </div>
+
+          <div class="preview-composer">
+            <span>Write a message, record voice or schedule...</span>
+            <div class="composer-icons" aria-hidden="true">
+              <span>Stickers</span>
+              <span>GIFs</span>
+              <span>Voice</span>
+              <span>Media</span>
+            </div>
+          </div>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Insight -->
+    <section id="about" class="section-pad section-surface">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">About Insight</span>
+          <h2>Everyday communication without <span class="text-blue-accent">unnecessary noise.</span></h2>
+          <p>
+            Most messaging tools feel crowded, impersonal or built around public feeds. Insight focuses on private, thoughtful conversations — giving anyone an approachable space to talk, share media and shape how their chats look and feel.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card card-3d" data-reveal style="--reveal-delay: 0ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>Why Insight exists</h3>
+            <p>
+              To offer a calm, dedicated place for daily conversations with close friends, partners, family and small groups — free from social timelines or algorithmic clutter.
+            </p>
+          </article>
+
+          <article class="card card-3d" data-reveal style="--reveal-delay: 80ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <h3>Expressive by design</h3>
+            <p>
+              From voice notes, animated stickers and GIFs to custom themes and conversation modes, conversations carry warmth and nuance rather than feeling sterile.
+            </p>
+          </article>
+
+          <article class="card card-3d" data-reveal style="--reveal-delay: 160ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Built around user control</h3>
+            <p>
+              Practical account tools — including per-chat PIN locks, presence visibility controls, blocked contacts and session revocation — keep you in charge of your space.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Features -->
+    <section id="features" class="section-pad">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-kicker section-kicker-blue">Features</span>
+          <h2>Thoughtful capabilities for <span class="text-blue-accent">real conversations.</span></h2>
+          <p>
+            Every feature highlighted below reflects implemented capabilities in Insight.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card card-3d" data-reveal style="--reveal-delay: 0ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <h3>Username &amp; Insight IDs</h3>
+            <p>
+              Register and sign in with a username, then connect with others using your shareable Insight ID without exposing personal phone numbers.
+            </p>
+          </article>
+
+          <article class="card card-3d" data-reveal style="--reveal-delay: 70ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Personal &amp; Group Chats</h3>
+            <p>
+              Real-time one-to-one and group messaging with typing indicators, delivery and read receipts, threaded replies and emoji reactions.
+            </p>
+          </article>
+
+          <article class="card card-3d" data-reveal style="--reveal-delay: 140ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3>Full Message Management</h3>
+            <p>
+              Edit sent text, delete messages, forward across chats, pin important notes and search through conversation history quickly.
+            </p>
+          </article>
+
+          <article class="card card-3d" data-reveal style="--reveal-delay: 60ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <h3>Stickers, GIFs &amp; Media</h3>
+            <p>
+              Share photos, videos, files, stickers and GIF collections, or record voice messages directly inside your conversation composer.
+            </p>
+          </article>
+
+          <article class="card card-3d" data-reveal style="--reveal-delay: 130ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Scheduled Messages &amp; Reminders</h3>
+            <p>
+              Compose messages ahead of time for scheduled delivery and set personal date reminders so important moments are never missed.
+            </p>
+          </article>
+
+          <article class="card card-3d" data-reveal style="--reveal-delay: 200ms;">
+            <div class="icon-box icon-box-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Chat Lock &amp; Account Privacy</h3>
+            <p>
+              Protect individual chats with a Chat Lock PIN, lock the app with an App PIN, manage blocked contacts, visibility settings and active sessions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Experience (Normal View vs Love View & Customization) -->
+    <section id="experience" class="section-pad section-surface">
+      <div class="container experience-layout">
+        <div data-reveal>
+          <span class="section-kicker section-kicker-blue">Personal Experience</span>
+          <h2 class="experience-heading">
+            Tailored to how each <span class="text-blue-accent">conversation feels.</span>
+          </h2>
+          <p class="experience-lead">
+            Insight lets you adapt both presentation and comfort settings without complicating how you message. Switch conversation modes, pick themes or wallpapers, adjust text sizing and use the interface in your preferred language.
+          </p>
+
+          <div class="control-group">
+            <span class="control-label">Conversation Mode</span>
+            <div class="segmented" role="group" aria-label="Conversation presentation mode">
+              <button type="button" class="seg-btn is-active" data-exp-mode="normal" aria-pressed="true">Normal View</button>
+              <button type="button" class="seg-btn" data-exp-mode="love" aria-pressed="false">Love View</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Theme &amp; Accent Preview (30 Built-in Themes + Custom Wallpapers)</span>
+            <div class="segmented" role="group" aria-label="Sample theme palette">
+              <button type="button" class="seg-btn is-active" data-exp-theme="charcoal" aria-pressed="true">Lavender Dark</button>
+              <button type="button" class="seg-btn" data-exp-theme="rose" aria-pressed="false">Warm Rose</button>
+              <button type="button" class="seg-btn" data-exp-theme="emerald" aria-pressed="false">Emerald Mist</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Three Message Font Sizes</span>
+            <div class="segmented" role="group" aria-label="Message text size">
+              <button type="button" class="seg-btn" data-exp-font="small" aria-pressed="false">Compact (12px)</button>
+              <button type="button" class="seg-btn is-active" data-exp-font="medium" aria-pressed="true">Standard (14px)</button>
+              <button type="button" class="seg-btn" data-exp-font="large" aria-pressed="false">Comfort (16px)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="control-label">Eight Supported Languages</span>
+            <div class="spec-pills" aria-label="Supported languages list">
+              <span class="spec-pill">English</span>
+              <span class="spec-pill">Tamil</span>
+              <span class="spec-pill">Hindi</span>
+              <span class="spec-pill">Telugu</span>
+              <span class="spec-pill">Kannada</span>
+              <span class="spec-pill">Malayalam</span>
+              <span class="spec-pill">Spanish</span>
+              <span class="spec-pill">French</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="experience-preview-card" class="exp-preview-card exp-preview-glass" data-mode="normal" data-theme="charcoal" data-font="medium" data-reveal style="--reveal-delay: 90ms;">
+          <div class="preview-topbar">
+            <span class="preview-badge">Illustrative experience preview</span>
+            <span id="exp-mode-label" class="mode-pill">Normal View</span>
+          </div>
+
+          <div class="exp-preview-body">
+            <div id="exp-mode-banner" class="exp-mode-banner">
+              Normal View presents messages in a calm, neutral conversation layout.
+            </div>
+
+            <div class="exp-msg">
+              <p class="exp-msg-text">
+                Switching themes, wallpapers and text size happens right from conversation or appearance settings.
+              </p>
+            </div>
+
+            <div class="exp-msg out">
+              <p class="exp-msg-text">
+                Each chat keeps its own visual comfort, from understated dark surfaces to expressive personal views.
+              </p>
+            </div>
+
+            <div class="exp-msg">
+              <p class="exp-msg-text">
+                You can also switch seamlessly across all eight interface languages anytime.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Insight Works -->
+    <section id="how-it-works" class="section-pad">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-kicker section-kicker-blue">How It Works</span>
+          <h2>Simple to begin, <span class="text-blue-accent">personal to stay.</span></h2>
+          <p>Four straightforward steps to set up and tailor your Insight conversations.</p>
+        </div>
+
+        <div class="steps-wrap">
+          <div class="steps-connector" aria-hidden="true"></div>
+          <div class="steps-grid">
+            <article class="step-card" data-reveal style="--reveal-delay: 0ms;">
+              <span class="step-num">1</span>
+              <h3>Create an account</h3>
+              <p>Choose a username and password to generate your profile and unique shareable Insight ID.</p>
+            </article>
+
+            <article class="step-card" data-reveal style="--reveal-delay: 90ms;">
+              <span class="step-num">2</span>
+              <h3>Connect with people</h3>
+              <p>Search contacts by username or Insight ID and accept mutual connection requests before chatting.</p>
+            </article>
+
+            <article class="step-card" data-reveal style="--reveal-delay: 180ms;">
+              <span class="step-num">3</span>
+              <h3>Start a conversation</h3>
+              <p>Send messages, replies, reactions, voice recordings, stickers, GIFs, media files or scheduled notes.</p>
+            </article>
+
+            <article class="step-card" data-reveal style="--reveal-delay: 270ms;">
+              <span class="step-num">4</span>
+              <h3>Personalise your experience</h3>
+              <p>Switch between Normal View and Love View, pick from 30 themes, set text size and enable Chat Lock PINs.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Experience Preview -->
+    <section id="preview" class="section-pad section-surface">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">App Experience Preview</span>
+          <h2>Designed for desktop workspaces and <span class="text-blue-accent">mobile screens.</span></h2>
+          <p>
+            Illustrative layout previews reflecting Insight's responsive conversation workspace and mobile interface proportions. Official app screenshots will be placed here when captured and approved for release.
+          </p>
+        </div>
+
+        <div class="preview-showcase">
+          <article class="device-card device-card-desktop" data-reveal style="--reveal-delay: 0ms;">
+            <div class="device-label-row">
+              <strong>Desktop Workspace Layout</strong>
+              <span class="preview-badge">Illustrative preview · Official screenshots pending</span>
+            </div>
+
+            <div class="desktop-wireframe" aria-label="Illustrative desktop layout preview">
+              <div class="wire-sidebar">
+                <div class="wire-item active">
+                  Personal Thread
+                  <span>Normal / Love View · Pin Lock</span>
+                </div>
+                <div class="wire-item">
+                  Weekend Planning
+                  <span>Group Chat · Media &amp; Pins</span>
+                </div>
+                <div class="wire-item">
+                  Scheduled &amp; Reminders
+                  <span>Upcoming date alerts</span>
+                </div>
+              </div>
+
+              <div class="wire-main">
+                <div class="wire-chip-list">
+                  <div class="wire-row">
+                    <span>30 Built-in Chat Themes &amp; Custom Wallpapers</span>
+                    <span>Appearance</span>
+                  </div>
+                  <div class="wire-row">
+                    <span>Compact (12px) · Standard (14px) · Comfort (16px)</span>
+                    <span>Typography</span>
+                  </div>
+                  <div class="wire-row">
+                    <span>Voice Recordings, Stickers, GIFs &amp; Attachments</span>
+                    <span>Media</span>
+                  </div>
+                  <div class="wire-row">
+                    <span>Edit, Delete, Forward, Pin &amp; Message Search</span>
+                    <span>Actions</span>
+                  </div>
+                </div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">
+                  Illustrative structural overview — no private user data shown.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="device-card device-card-mobile" data-reveal style="--reveal-delay: 110ms;">
+            <div class="device-label-row">
+              <strong>Mobile Portrait Layout</strong>
+              <span class="preview-badge">Illustrative preview</span>
+            </div>
+
+            <div class="mobile-wireframe" aria-label="Illustrative mobile layout preview">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;font-size:0.82rem;">
+                  <strong>Insight</strong>
+                  <span style="color:var(--text-muted);">Mobile View</span>
+                </div>
+                <div class="wire-chip-list">
+                  <div class="wire-row">
+                    <span>App PIN Lock</span>
+                    <span>Active</span>
+                  </div>
+                  <div class="wire-row">
+                    <span>Chat Lock PIN</span>
+                    <span>Per-Chat</span>
+                  </div>
+                  <div class="wire-row">
+                    <span>Language</span>
+                    <span>8 Options</span>
+                  </div>
+                  <div class="wire-row">
+                    <span>Presence Controls</span>
+                    <span>Managed</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-size:0.76rem;color:var(--text-muted);text-align:center;">
+                Responsive layout built for desktop and mobile browsers.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Trust -->
+    <section id="privacy" class="section-pad">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker section-kicker-blue">Privacy &amp; Trust</span>
+          <h2>Practical controls and <span class="text-blue-accent">transparent communication.</span></h2>
+          <p>
+            Trust comes from stating accurately what controls are built into the product today — without exaggerated guarantees.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="card" data-reveal style="--reveal-delay: 0ms;">
+            <div class="card-heading-row">
+              <div class="icon-box icon-box-blue icon-box-compact" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3>Implemented account &amp; conversation controls</h3>
+            </div>
+            <ul class="trust-list">
+              <li>Per-conversation <strong>Chat Lock PIN</strong> and <strong>App PIN Lock</strong> to protect chats on your device.</li>
+              <li><strong>Online status</strong> and <strong>last-seen visibility</strong> controls configurable in settings.</li>
+              <li><strong>Blocked contacts management</strong> to stop unwanted messages.</li>
+              <li><strong>Active session management and revocation</strong> to review connected sessions and sign out devices.</li>
+              <li>Self-service <strong>Account Deletion</strong> option available inside account security settings.</li>
+            </ul>
+          </article>
+
+          <article class="card" data-reveal style="--reveal-delay: 100ms;">
+            <div class="card-heading-row">
+              <div class="icon-box icon-box-blue icon-box-compact" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </div>
+              <h3>Transparency &amp; documentation status</h3>
+            </div>
+            <ul class="trust-list">
+              <li>Messages, contacts, media metadata and reminders are persisted by the application backend to keep conversations available across sessions.</li>
+              <li>We do <strong>not</strong> make unsupported claims of universal end-to-end encryption across all chats or zero data collection.</li>
+              <li>We do <strong>not</strong> claim third-party security certifications that have not been formally audited and issued.</li>
+              <li>A formally reviewed <strong>Privacy Policy</strong> and <strong>Terms of Service</strong> will be published before general public launch.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="notice-box" role="note" data-reveal style="--reveal-delay: 140ms;">
+          <span class="notice-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </span>
+          <div>
+            <strong>Documentation note:</strong> Verified Privacy Policy and Terms of Service documents are currently pending legal review and publication. No placeholder legal text is presented here as a binding policy.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-pad section-surface">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-kicker">FAQ</span>
+          <h2>Frequently asked <span class="text-blue-accent">questions.</span></h2>
+          <p>Straightforward answers based on verified product capabilities.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open data-reveal style="--reveal-delay: 0ms;">
+            <summary>
+              What is Insight?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Insight is a personal messaging application designed for private one-to-one and group conversations, expressive media sharing, and customisable appearance settings.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal style="--reveal-delay: 45ms;">
+            <summary>
+              Who can use Insight?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Insight is designed for everyone who wants a calm, expressive messaging space for personal, partner, family or small-group conversations.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal style="--reveal-delay: 90ms;">
+            <summary>
+              How do I start using Insight?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Create an account using a username and password to receive your unique Insight ID, connect with people via username or Insight ID, and start chatting.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal style="--reveal-delay: 135ms;">
+            <summary>
+              What makes Insight personal?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Beyond direct messaging, Insight supports switchable Normal View and Love View conversation modes, custom wallpapers, stickers, GIFs, voice recordings, scheduled messages and date reminders.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal style="--reveal-delay: 180ms;">
+            <summary>
+              Can I customise the experience?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. You can switch between Normal View and Love View, pick from 30 built-in themes or upload custom wallpapers, adjust accent colours, select among three message font sizes (12px, 14px, 16px), and choose from eight supported interface languages.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal style="--reveal-delay: 225ms;">
+            <summary>
+              How can I contact support?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Official support contact will be published prior to public launch.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal style="--reveal-delay: 270ms;">
+            <summary>
+              Where can I read the Privacy Policy?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              A verified Privacy Policy and Terms of Service are currently being prepared and audited. Links to the official documents will be published here once finalised prior to launch.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-pad">
+      <div class="container">
+        <div class="contact-box" data-reveal>
+          <span class="section-kicker section-kicker-blue">Contact</span>
+          <h2>Questions &amp; <span class="text-blue-accent">official support</span></h2>
+          <p class="contact-lead">
+            Have a question about Insight? Send a message below and we will review your inquiry.
+          </p>
+
+          <form
+            id="contact-form"
+            class="contact-form"
+            data-endpoint="https://insight-contact-relay.yugeshwaran4444.workers.dev/contact"
+            data-sitekey="0x4AAAAAAGhUA_Ad587UQtU6"
+            novalidate
+          >
+            <div class="contact-row">
+              <div class="form-field">
+                <label for="contact-name">Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                  autocomplete="name"
+                  placeholder="Your name"
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  maxlength="254"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                >
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-subject">Subject <span class="optional-mark">(Optional)</span></label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                maxlength="150"
+                placeholder="What is your message about?"
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                required
+                minlength="5"
+                maxlength="3000"
+                placeholder="Write your message..."
+              ></textarea>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="contact-fax">Fax</label>
+              <input
+                id="contact-fax"
+                name="contactFax"
+                type="text"
+                value=""
+                tabindex="-1"
+                autocomplete="off"
+              >
+            </div>
+
+            <div id="contact-turnstile-wrap" class="turnstile-wrap">
+              <div id="contact-turnstile"></div>
+              <p id="contact-turnstile-note" class="turnstile-note" hidden>
+                Verification widget will appear once the public Turnstile Site Key is configured.
+              </p>
+            </div>
+
+            <div class="contact-actions">
+              <button id="contact-submit" type="submit" class="btn btn-primary contact-submit-btn" disabled>
+                Send Message
+              </button>
+            </div>
+
+            <div
+              id="contact-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="container">
-      <div class="about">
-        <span class="eyebrow">Our Vision</span>
-        <h2>Connection with purpose.</h2>
-        <p>
-          Insight is an independently developed messaging platform
-          built with a focus on usability, thoughtful design and
-          meaningful digital communication. We believe technology
-          should bring people closer.
-        </p>
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="#home">
+            <img src="./assets/logo.png" alt="Insight Logo  " width="28" height="28">
+            <span class="brand-wordmark">Insight</span>
+          </a>
+          <p class="footer-desc">
+            A personal messaging experience designed around expressive conversations, thoughtful customisation and clear user controls.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#privacy">Privacy &amp; Trust</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Legal &amp; Support</h3>
+          <ul class="footer-list">
+            <li class="footer-pending">Privacy Policy — Pending publication</li>
+            <li class="footer-pending">Terms of Service — Pending publication</li>
+            <li class="footer-pending">Official support contact will be published prior to public launch.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="copyright-year">2026</span> Insight. All rights reserved.</span>
+        <span>Conversations. Made personal.</span>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-heading">
-        <h2>Get to know Insight.</h2>
-        <p>More information and official support details will be published here.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container footer-content">
-    <span>© 2026 Insight. All rights reserved.</span>
-    <span>Built with purpose.</span>
-  </div>
-</footer>
-
+  <script src="./app.js" defer></script>
 </body>
 </html>
