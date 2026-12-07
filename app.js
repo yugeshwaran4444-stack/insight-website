@@ -5,9 +5,6 @@
   var reducedMotionQuery = window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : null;
-  var desktopPointerQuery = window.matchMedia
-    ? window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 981px)")
-    : null;
 
   function isReducedMotion() {
     return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
@@ -139,7 +136,7 @@
   });
 
   if ("IntersectionObserver" in window) {
-    var trackedSections = ["home", "about", "features", "experience", "faq", "contact"]
+    var trackedSections = ["home", "about", "features", "experience", "media", "privacy", "faq", "contact"]
       .map(function (id) {
         return document.getElementById(id);
       })
@@ -227,66 +224,66 @@
 
   applyMotionPreference();
 
-  // 6. Subtle desktop-only pointer tilt on cards (strictly restrained <= 2.8deg)
-  var tiltCards = Array.prototype.slice.call(document.querySelectorAll(".card-3d"));
-  var maxTiltDeg = 2.8;
+  // 6. Optional subtle desktop pointer tilt for the hero 3D Insight logo
+  var heroLogoStage = document.getElementById("hero-logo-stage");
+  var heroLogoTilt = document.getElementById("hero-logo-tilt");
+  var heroPointerQuery = window.matchMedia
+    ? window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 981px)")
+    : null;
 
-  function resetAllTilt() {
-    tiltCards.forEach(function (card) {
-      card.style.removeProperty("--tilt-x");
-      card.style.removeProperty("--tilt-y");
-    });
-  }
-
-  function canUseDesktopTilt() {
+  function canUseHeroTilt() {
     return (
+      Boolean(heroLogoStage && heroLogoTilt) &&
       !isReducedMotion() &&
-      Boolean(desktopPointerQuery && desktopPointerQuery.matches)
+      Boolean(heroPointerQuery && heroPointerQuery.matches)
     );
   }
 
-  tiltCards.forEach(function (card) {
-    var rafPending = false;
-    var lastX = 0;
-    var lastY = 0;
+  function resetHeroTilt() {
+    if (!heroLogoTilt) return;
+    heroLogoTilt.style.removeProperty("--hero-tilt-x");
+    heroLogoTilt.style.removeProperty("--hero-tilt-y");
+  }
 
-    card.addEventListener("pointermove", function (evt) {
-      if (!canUseDesktopTilt() || evt.pointerType === "touch") return;
-      lastX = evt.clientX;
-      lastY = evt.clientY;
-      if (rafPending) return;
-      rafPending = true;
+  if (heroLogoStage && heroLogoTilt) {
+    var tiltRafPending = false;
+    var pointerX = 0;
+    var pointerY = 0;
+
+    heroLogoStage.addEventListener("pointermove", function (evt) {
+      if (!canUseHeroTilt() || evt.pointerType === "touch") return;
+      pointerX = evt.clientX;
+      pointerY = evt.clientY;
+      if (tiltRafPending) return;
+      tiltRafPending = true;
 
       window.requestAnimationFrame(function () {
-        rafPending = false;
-        if (!canUseDesktopTilt()) return;
-        var rect = card.getBoundingClientRect();
+        tiltRafPending = false;
+        if (!canUseHeroTilt()) return;
+        var rect = heroLogoStage.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        var nx = (lastX - rect.left) / rect.width - 0.5;
-        var ny = (lastY - rect.top) / rect.height - 0.5;
-        var tiltY = (nx * maxTiltDeg * 2).toFixed(2);
-        var tiltX = (-ny * maxTiltDeg * 2).toFixed(2);
-        card.style.setProperty("--tilt-x", tiltX + "deg");
-        card.style.setProperty("--tilt-y", tiltY + "deg");
+        var nx = Math.max(-0.5, Math.min(0.5, (pointerX - rect.left) / rect.width - 0.5));
+        var ny = Math.max(-0.5, Math.min(0.5, (pointerY - rect.top) / rect.height - 0.5));
+        var rx = (7 - ny * 16).toFixed(2);
+        var ry = (-10 + nx * 20).toFixed(2);
+        heroLogoTilt.style.setProperty("--hero-tilt-x", rx + "deg");
+        heroLogoTilt.style.setProperty("--hero-tilt-y", ry + "deg");
       });
     });
 
-    card.addEventListener("pointerleave", function () {
-      card.style.removeProperty("--tilt-x");
-      card.style.removeProperty("--tilt-y");
-    });
-  });
+    heroLogoStage.addEventListener("pointerleave", resetHeroTilt);
+  }
 
   if (reducedMotionQuery && reducedMotionQuery.addEventListener) {
     reducedMotionQuery.addEventListener("change", function () {
       applyMotionPreference();
-      if (isReducedMotion()) resetAllTilt();
+      if (isReducedMotion()) resetHeroTilt();
     });
   }
 
-  if (desktopPointerQuery && desktopPointerQuery.addEventListener) {
-    desktopPointerQuery.addEventListener("change", function () {
-      if (!canUseDesktopTilt()) resetAllTilt();
+  if (heroPointerQuery && heroPointerQuery.addEventListener) {
+    heroPointerQuery.addEventListener("change", function () {
+      if (!canUseHeroTilt()) resetHeroTilt();
     });
   }
 
